@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+venv/
+.env
+.DS_Store
+# Data files (optional, remove if you want to commit data)
+hr_ai.db
+vector_store/
+resumes/
