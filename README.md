@@ -29,14 +29,14 @@ It demonstrates applied skills in **GenAI**, **embeddings**, **vector databases*
 
 ```mermaid
 graph TD
-    A[Streamlit (Frontend UI)] --> B[Authentication Layer (HR Login)]
-    B --> C[Business Logic Layer]
-    C --> D[Resume Parsing (PyMuPDF)]
-    D --> E[SentenceTransformer Embeddings]
-    E --> F[FAISS Vector Database (Per Job Index)]
-    F --> G[Semantic Search + Ranking Engine]
-    G --> H[Hybrid ATS Score Calculation]
-    H --> I[SQLite Database]
+    A["Streamlit (Frontend UI)"] --> B["Authentication Layer (HR Login)"]
+    B --> C["Business Logic Layer"]
+    C --> D["Resume Parsing (PyMuPDF)"]
+    D --> E["SentenceTransformer Embeddings"]
+    E --> F["FAISS Vector Database (Per Job Index)"]
+    F --> G["Semantic Search + Ranking Engine"]
+    G --> H["Hybrid ATS Score Calculation"]
+    H --> I["SQLite Database"]
 ```
 
 ---
