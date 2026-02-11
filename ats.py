@@ -1,28 +1,38 @@
-def keyword_match_score(jd_text, resume_text):
-    """Calculates the percentage of JD keywords present in the resume."""
-    if not jd_text or not resume_text:
-        return 0.0
-        
-    jd_keywords = set(jd_text.lower().split()) # Use set for unique keywords and O(1) lookups
-    resume_words = set(resume_text.lower().split())
+import re
+
+def preprocess_text(text):
+    """
+    Cleans text by lowering case and removing non-alphanumeric characters.
+    Returns a set of unique words.
+    """
+    if not text:
+        return set()
+    text = text.lower()
+    text = re.sub(r'[^a-z0-9\s]', ' ', text)
+    return set(text.split())
+
+def keyword_match_score(job_description, resume_text):
+    """
+    Calculates the percentage of JD keywords present in the resume.
+    Uses regex-based preprocessing for better accuracy.
+    """
+    jd_keywords = preprocess_text(job_description)
+    resume_words = preprocess_text(resume_text)
     
     if not jd_keywords:
         return 0.0
-
-    matched = sum(1 for word in jd_keywords if word in resume_words)
-    return (matched / len(jd_keywords)) * 100
+    
+    match_count = len(jd_keywords.intersection(resume_words))
+    score = (match_count / len(jd_keywords)) * 100
+    return score
 
 def final_ats_score(similarity_score, keyword_score):
     """
-    Computes the weighted final ATS score.
-    similarity_score: -1.0 to 1.0 (float) - Cosine distance. We expect 0-1 for positive semantics.
-    keyword_score: 0.0 to 100.0 (float)
+    Computes weighted ATS score: 
+    70% Semantic Similarity + 30% Keyword Match
     """
-    # Normalize similarity_score to 0-100 scale.
-    # Cosine can be negative, but for documents usually 0-1.
-    # Let's clip at 0 just in case.
-    sim_score = max(0, similarity_score)
-    sim_score_100 = sim_score * 100
+    # Ensure similarity is between 0 and 1
+    sim_score = max(0.0, min(float(similarity_score), 1.0))
     
-    final_score = (0.7 * sim_score_100) + (0.3 * keyword_score)
+    final_score = (sim_score * 0.7 * 100) + (keyword_score * 0.3)
     return round(final_score, 2)
